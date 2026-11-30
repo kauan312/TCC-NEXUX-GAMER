@@ -45,15 +45,13 @@ await pool.query(
   [token, usuario.CPF]
 );
 */
-
-
     return res.status(200).json({
       mensagem: 'Login realizado com sucesso!',
       token: token,
       usuario: {
         cpf: usuario.CPF,
         nome: usuario.NOME,
-        email: usuario.email_banco
+        email: usuario.E_MAIL
       }
     });
 
