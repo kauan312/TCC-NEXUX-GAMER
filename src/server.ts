@@ -38,10 +38,14 @@ app.post('/login', async (req, res) => {
 
     const token = 'tk_' + Math.random().toString(36).substring(2) + Math.random().toString(36).substring(2);
 
-    await pool.query(
-      'UPDATE `criar conta` SET TOKEN = ? WHERE CPF = ?',
-      [token, usuario.CPF]
-    );
+ // Remova ou comente este bloco:
+/*
+await pool.query(
+  'UPDATE `criar conta` SET TOKEN = ? WHERE CPF = ?',
+  [token, usuario.CPF]
+);
+*/
+
 
     return res.status(200).json({
       mensagem: 'Login realizado com sucesso!',
